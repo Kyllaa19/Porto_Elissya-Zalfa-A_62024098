@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Add or Edit Experience 💼</h2>
+    <form id="formExp">
+        <input type="text" id="exp_comp" placeholder="Organization / Other experience..." required>
+        <input type="text" id="exp_role" placeholder="Position / Role" required>
+        <input type="text" id="exp_dur" placeholder="Example: Period 2024 - 2026" required>
+        <textarea id="exp_desc" placeholder="Description of Tasks/Achievements" rows="3" required></textarea>
+        <button type="submit" class="btn">Add Experience</button>
+    </form>
+    <table>
+        <thead><tr><th>Institution</th><th>Role</th><th>Period</th><th>Action</th></tr></thead>
+        <tbody id="expList"></tbody>
+    </table>
+</div>
+<script>
+    async function loadExps() {
+        const res = await fetch('/api/experience');
+        const data = await res.json();
+        const b = document.getElementById('expList'); b.innerHTML = '';
+        data.forEach(e => {
+            b.innerHTML += `<tr><td>${e.company}</td><td>${e.role}</td><td>${e.duration}</td><td><button class="btn" style="background:#be123c" onclick="del(${e.id})">Delete</button></td></tr>`;
+        });
+    }
+    document.getElementById('formExp').onsubmit = async(e) => {
+        e.preventDefault();
+        await fetch('/api/experience', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                company: document.getElementById('exp_comp').value,
+                role: document.getElementById('exp_role').value,
+                duration: document.getElementById('exp_dur').value,
+                description: document.getElementById('exp_desc').value
+            })
+        });
+        e.target.reset(); loadExps();
+    };
+    async function del(id) {
+        await fetch('/api/experience/'+id, {method: 'DELETE'}); loadExps();
+    }
+    window.onload = loadExps;
+</script>
+{% endblock %}

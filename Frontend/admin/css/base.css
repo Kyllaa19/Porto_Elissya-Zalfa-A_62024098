@@ -1,0 +1,141 @@
+:root {
+    --pink-light: #fff1f2;
+    --pink-accent: #f43f5e;
+    --pink-soft: #fce7f3;
+    --pink-dark: #9f1239;
+    --text-dark: #4c0519;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    background-color: var(--pink-light);
+    color: var(--text-dark);
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: var(--pink-dark);
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    text-align: center;
+    color: var(--pink-soft);
+    margin-bottom: 30px;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    color: white;
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.sidebar a::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 15px;
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: var(--pink-accent);
+}
+
+.sidebar a:hover::after {
+    width: calc(100% - 30px);
+}
+
+.sidebar a:active {
+    transform: scale(0.95);
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(159, 18, 57, 0.05);
+    border: 1px solid var(--pink-soft);
+}
+
+h1,
+h2 {
+    color: var(--pink-dark);
+    margin-top: 0;
+}
+
+.btn {
+    background-color: var(--pink-accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background-color: #e11d48;
+    transform: translateY(-1px);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px 0;
+    border: 1px solid #fbcfe8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--pink-accent);
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: var(--pink-dark);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--pink-soft);
+}

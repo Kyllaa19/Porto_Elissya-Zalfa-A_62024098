@@ -1,0 +1,33 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Edit Profile</h2>
+    <form id="formProfile">
+        <label>Full Name</label>
+        <input type="text" id="name" name="name" required>
+        <label>Upload Profile Picture</label>
+        <input type="file" id="avatar_file" name="avatar_file" accept="image/*" style="margin-bottom: 20px;">
+        <label>Sub-title / Profession</label>
+        <input type="text" id="title" name="title" required>
+        <label>About Me</label>
+        <textarea id="about" name="about" rows="4" required></textarea>
+        <button type="submit" class="btn">Save Profile</button>
+    </form>
+</div>
+<script>
+    async function load() {
+        const res = await fetch('/api/profile');
+        const data = await res.json();
+        document.getElementById('name').value = data.name;
+        document.getElementById('title').value = data.title;
+        document.getElementById('about').value = data.about;
+    }
+    document.getElementById('formProfile').onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        await fetch('/api/profile', { method: 'POST', body: fd });
+        alert('Profile updated successfully!');
+    };
+    window.onload = load;
+</script>
+{% endblock %}

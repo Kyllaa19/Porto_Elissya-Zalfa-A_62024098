@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Add your Projects here! 🚀</h2>
+    <form id="formProj">
+        <input type="text" id="p_title" name="title" placeholder="Project Title" required>
+        <input type="text" id="p_url" name="project_url" placeholder="Project Link (Optional)">
+        <label style="display:block; margin: 10px 0 5px; color: #666; font-size: 14px;">Upload Project Image</label>
+        <input type="file" id="p_image" name="image_file" accept="image/*" style="margin-bottom: 15px;">
+        <textarea id="p_desc" name="description" placeholder="Short Project Description" rows="3" required></textarea>
+        <button type="submit" class="btn">Add Projects</button>
+    </form>
+    <table>
+        <thead><tr><th>Project Title</th><th>Description</th><th>Action</th></tr></thead>
+        <tbody id="projList"></tbody>
+    </table>
+</div>
+<script>
+    async function loadProjs() {
+        const res = await fetch('/api/projects');
+        const data = await res.json();
+        const b = document.getElementById('projList'); b.innerHTML = '';
+        data.forEach(p => {
+            b.innerHTML += `<tr><td><strong>${p.title}</strong></td><td>${p.description}</td><td><button class="btn" style="background:#be123c" onclick="del(${p.id})">Delete</button></td></tr>`;
+        });
+    }
+    document.getElementById('formProj').onsubmit = async(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        await fetch('/api/projects', { method: 'POST', body: fd });
+        e.target.reset(); loadProjs();
+    };
+    async function del(id) {
+        await fetch('/api/projects/'+id, {method: 'DELETE'}); loadProjs();
+    }
+    window.onload = loadProjs;
+</script>
+{% endblock %}

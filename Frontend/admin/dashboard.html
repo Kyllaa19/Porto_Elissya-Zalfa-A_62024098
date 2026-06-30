@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="card" style="margin-bottom: 30px;">
+    <h1>Welcome Back, Elissya! 💕</h1>
+    <p>This is your personal portofolio website management system. All changes here will dynamically change the main
+        view.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+    <!-- Card Skills -->
+    <div class="card" style="text-align: center; padding: 40px 20px;">
+        <h2 style="font-size: 24px; margin-bottom: 10px;">⚡ Skills</h2>
+        <p style="font-size: 48px; font-weight: bold; color: var(--pink-accent); margin: 10px 0;" id="count-skills">-
+        </p>
+        <p style="color: #666; margin-bottom: 25px;">Total registered skills</p>
+        <a href="/admin/skills" class="btn" style="text-decoration: none; display: inline-block;">Manage & Add
+            Skills</a>
+    </div>
+
+    <!-- Card Pengalaman -->
+    <div class="card" style="text-align: center; padding: 40px 20px;">
+        <h2 style="font-size: 24px; margin-bottom: 10px;">💼 Experience</h2>
+        <p style="font-size: 48px; font-weight: bold; color: var(--pink-accent); margin: 10px 0;" id="count-exp">-</p>
+        <p style="color: #666; margin-bottom: 25px;">Total employment history</p>
+        <a href="/admin/experience" class="btn" style="text-decoration: none; display: inline-block;">Manage & Add
+            Experience</a>
+    </div>
+
+    <!-- Card Proyek -->
+    <div class="card" style="text-align: center; padding: 40px 20px;">
+        <h2 style="font-size: 24px; margin-bottom: 10px;">🚀 Projects</h2>
+        <p style="font-size: 48px; font-weight: bold; color: var(--pink-accent); margin: 10px 0;" id="count-proj">-</p>
+        <p style="color: #666; margin-bottom: 25px;">Total portfolio projects</p>
+        <a href="/admin/projects" class="btn" style="text-decoration: none; display: inline-block;">Manage & Add
+            Projects</a>
+    </div>
+</div>
+
+<script>
+    async function fetchCounts() {
+        try {
+            // Fetch Skills
+            const sRes = await fetch('/api/skills');
+            const sData = await sRes.json();
+            document.getElementById('count-skills').innerText = sData.length || 0;
+
+            // Fetch Experience
+            const eRes = await fetch('/api/experience');
+            const eData = await eRes.json();
+            document.getElementById('count-exp').innerText = eData.length || 0;
+
+            // Fetch Projects
+            const pRes = await fetch('/api/projects');
+            const pData = await pRes.json();
+            document.getElementById('count-proj').innerText = pData.length || 0;
+        } catch (e) {
+            console.error("Failed to fetch data", e);
+        }
+    }
+    window.onload = fetchCounts;
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Skills Management ⚡</h2>
+    <form id="formSkill">
+        <input type="text" id="s_name" placeholder="Skill Name" required>
+        <input type="number" id="s_pct" placeholder="Percentage (1-100)" min="1" max="100" required>
+        <button type="submit" class="btn">Add Skill</button>
+    </form>
+    <table>
+        <thead><tr><th>Skill</th><th>Level</th><th>Action</th></tr></thead>
+        <tbody id="skillList"></tbody>
+    </table>
+</div>
+<script>
+    async function fetchSkills() {
+        const res = await fetch('/api/skills');
+        const data = await res.json();
+        const b = document.getElementById('skillList'); b.innerHTML = '';
+        data.forEach(s => {
+            b.innerHTML += `<tr><td>${s.name}</td><td>${s.percentage}%</td><td><button class="btn" style="background:#be123c" onclick="del(${s.id})">Delete</button></td></tr>`;
+        });
+    }
+    document.getElementById('formSkill').onsubmit = async(e) => {
+        e.preventDefault();
+        await fetch('/api/skills', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name: document.getElementById('s_name').value, percentage: document.getElementById('s_pct').value})
+        });
+        e.target.reset(); fetchSkills();
+    };
+    async function del(id) {
+        await fetch('/api/skills/'+id, {method: 'DELETE'}); fetchSkills();
+    }
+    window.onload = fetchSkills;
+</script>
+{% endblock %}
